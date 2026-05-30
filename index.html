@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pengumuman Kelulusan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: white;
+      padding: 50px;
+    }
+    .box {
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #4facfe;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎓 Pengumuman Kelulusan</h1>
+
+<div class="box">
+  <h3>Masukkan NISN / Nama</h3>
+  <input type="text" id="inputData" placeholder="Contoh: 12345">
+  <br>
+  <button onclick="cekKelulusan()">Cek</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  // DATA SISWA (EDIT DI SINI)
+  const dataSiswa = [
+    { nisn: "12345", nama: "Budi", status: "LULUS" },
+    { nisn: "67890", nama: "Siti", status: "LULUS" },
+    { nisn: "11111", nama: "Andi", status: "TIDAK LULUS" }
+  ];
+
+  function cekKelulusan() {
+    const input = document.getElementById("inputData").value.toLowerCase();
+    const hasil = dataSiswa.find(
+      siswa => siswa.nisn === input || siswa.nama.toLowerCase() === input
+    );
+
+    const resultDiv = document.getElementById("result");
+
+    if (hasil) {
+      if (hasil.status === "LULUS") {
+        resultDiv.innerHTML = "🎉 SELAMAT! Anda LULUS 🎉";
+        confetti();
+      } else {
+        resultDiv.innerHTML = "😢 Mohon maaf, Anda belum lulus";
+      }
+    } else {
+      resultDiv.innerHTML = "❌ Data tidak ditemukan";
+    }
+  }
+
+  // ANIMASI CONFETTI
+  function confetti() {
+    for (let i = 0; i < 100; i++) {
+      let conf = document.createElement("div");
+      conf.style.position = "fixed";
+      conf.style.width = "10px";
+      conf.style.height = "10px";
+      conf.style.background = "yellow";
+      conf.style.top = "0px";
+      conf.style.left = Math.random() * window.innerWidth + "px";
+      conf.style.opacity = Math.random();
+      conf.style.transition = "top 3s linear";
+
+      document.body.appendChild(conf);
+
+      setTimeout(() => {
+        conf.style.top = window.innerHeight + "px";
+      }, 100);
+
+      setTimeout(() => {
+        conf.remove();
+      }, 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
